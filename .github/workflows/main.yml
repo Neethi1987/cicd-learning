@@ -1,0 +1,23 @@
+name: My First CI Pipeline
+
+# 1. When should this pipeline run?
+on: 
+  push:
+    branches:
+      - main
+
+# 2. What jobs should it do?
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest # A temporary virtual computer GitHub provides
+
+    # 3. The steps to execute
+    steps:
+      - name: Download my code
+        uses: actions/checkout@v4
+
+      - name: Run a simple test
+        run: echo "Running tests... Success! The code is good."
+
+      - name: Build the app
+        run: echo "Building the application..."
